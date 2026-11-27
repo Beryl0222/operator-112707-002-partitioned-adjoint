@@ -22,5 +22,10 @@ class MaterialTests(unittest.TestCase):
         self.assertNotEqual(self.arrays['coeff'][0], self.arrays['coeff_revised'][0])
         self.assertNotEqual(self.data['owner_maps']['r0']['east'], self.data['owner_maps']['r1']['east'])
         self.assertEqual(self.data['batches'][2]['partitions']['east']['rows'], [])
+        for batch in self.data['batches']:
+            for part in batch['partitions'].values():
+                decoded = [[part['local_nodes'][src], part['local_nodes'][dst], edge_id]
+                           for src, dst, edge_id in part['local_edges']]
+                self.assertEqual(decoded, rows[part['rows']].tolist())
         self.assertGreater(self.arrays['large_x'].nbytes, self.data['profiles']['large']['budget'])
 
