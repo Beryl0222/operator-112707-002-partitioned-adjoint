@@ -1,0 +1,200 @@
+{
+  "step": {
+    "id": "s15",
+    "required": {
+      "m0": [
+        "east",
+        "west"
+      ],
+      "m1": [
+        "east",
+        "west"
+      ]
+    },
+    "weights": "w",
+    "budget": 1600
+  },
+  "profiles": {
+    "large": {
+      "budget": 3145728,
+      "owner_count": 4,
+      "destination_owner": "west"
+    }
+  },
+  "owner_maps": {
+    "r0": {
+      "east": [
+        10,
+        11
+      ],
+      "west": [
+        21,
+        22,
+        24
+      ]
+    },
+    "r1": {
+      "east": [
+        10,
+        11,
+        24
+      ],
+      "west": [
+        21,
+        22
+      ]
+    }
+  },
+  "batches": [
+    {
+      "batch": "m0",
+      "rev": 0,
+      "owner": "r0",
+      "coeff": "coeff",
+      "features": 0,
+      "partitions": {
+        "east": {
+          "rows": [
+            0,
+            1,
+            4
+          ],
+          "local_nodes": [
+            10,
+            11,
+            21
+          ]
+        },
+        "west": {
+          "rows": [
+            2,
+            3,
+            5
+          ],
+          "local_nodes": [
+            21,
+            22,
+            24,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "batch": "m0",
+      "rev": 1,
+      "owner": "r1",
+      "coeff": "coeff_revised",
+      "features": 1,
+      "partitions": {
+        "east": {
+          "rows": [
+            0,
+            1,
+            4,
+            6
+          ],
+          "local_nodes": [
+            10,
+            11,
+            21,
+            24
+          ]
+        },
+        "west": {
+          "rows": [
+            2,
+            3,
+            5
+          ],
+          "local_nodes": [
+            21,
+            22,
+            24,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "batch": "m1",
+      "rev": 0,
+      "owner": "r0",
+      "coeff": "coeff",
+      "features": 2,
+      "partitions": {
+        "east": {
+          "rows": [],
+          "local_nodes": [
+            10,
+            11
+          ]
+        },
+        "west": {
+          "rows": [
+            7
+          ],
+          "local_nodes": [
+            21,
+            22,
+            24
+          ]
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "op": "microbatch",
+      "name": "m0",
+      "rev": 0
+    },
+    {
+      "op": "microbatch",
+      "name": "m1",
+      "rev": 0
+    },
+    {
+      "op": "adjoint",
+      "request": "g0",
+      "name": "m0",
+      "rev": 0,
+      "row": 0
+    },
+    {
+      "op": "microbatch",
+      "name": "m0",
+      "rev": 1
+    },
+    {
+      "op": "adjoint",
+      "request": "g0-transport",
+      "name": "m0",
+      "rev": 0,
+      "row": 0
+    },
+    {
+      "op": "seal"
+    },
+    {
+      "op": "adjoint",
+      "request": "g1",
+      "name": "m1",
+      "rev": 0,
+      "row": 1
+    },
+    {
+      "op": "adjoint",
+      "request": "g2",
+      "name": "m0",
+      "rev": 1,
+      "row": 2
+    },
+    {
+      "op": "seal"
+    },
+    {
+      "op": "seal"
+    }
+  ]
+}
